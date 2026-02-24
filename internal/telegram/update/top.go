@@ -34,7 +34,7 @@ func (h *handler) topCommand(ctx context.Context, chatID int64) (string, error) 
 
 		chatMember, err := h.bot.GetChatMember(config)
 		if err != nil {
-			finalText += fmt.Sprintf("%d | [ДАННЫЕ УДАЛЕНЫ] - писька равна %d см \n", topPos[idx], dick.Length)
+			finalText += fmt.Sprintf("%d | [ДАННЫЕ УДАЛЕНЫ] - %s равен %d см \n", topPos[idx], dignityLabel(dick.Length), dick.Length)
 			continue
 		}
 
@@ -43,7 +43,7 @@ func (h *handler) topCommand(ctx context.Context, chatID int64) (string, error) 
 			userName = fmt.Sprintf("%s %s", userName, chatMember.User.LastName)
 		}
 
-		finalText += fmt.Sprintf("%d | %s - писька равна %d см \n", topPos[idx], userName, dick.Length)
+		finalText += fmt.Sprintf("%d | %s - %s равен %d см \n", topPos[idx], userName, dignityLabel(dick.Length), dick.Length)
 	}
 
 	return finalText, nil
